@@ -1,0 +1,12 @@
+# ElVeintidos
+Plan General de trabajo 
+    A partir del mockup enviado voy a: 
+	->Sacar las distintas secciones de la pagina web 
+	->Crear la estructura de las distintas páginas para la web 
+	->Difernciar las partes que van en HTML de las que van en PHP 
+	->Crear el código de HTML y PHP 
+	->Estructurar la web con CSS y posteriormente embellecer la web 
+	->Añadir funciones JS si hacen falta 
+	->Adaptar la versión Desktop a móvil 
+	->Crear el panel
+

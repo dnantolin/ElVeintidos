@@ -1,0 +1,28 @@
+El mockup está divido en: Header, Hero, Presentacion + por que elegir, Productos, Dónde estamos, Contacto, Footer
+ 
+	-Header logo a la izquierda y vinculos a la derecha con las distintas secciones; Productos, Nosotros, 
+	Dónde Estamos, Contactar
+	
+	-Hero titulo, breve texto, botón contacto + imagen a la derecha  
+	
+	-Presentación + por qué elegir (Nosotros) 
+	Franja roja arriba con distintos nombres
+	Presentación: logo a la izquierda y titulo + presentacion a la derecha 
+	Por qué elegir: titulo y 3 secciones con logo + titulo + descripcion
+	
+	-La parte de productos divida en secciones segun el tipo de producto, cada sección contiene titulo de la seccion,
+	breve descripcion del producto ofrecido en la seccion. Los productos están hechos en tarjetas con 
+	tipo, foto, titulo, descripción, origen + contacto (Productos) (Son sliders) 
+
+	-Contacto compuesto por titulo, descripcion y un boton para escribir por whatsApp (Contactar)
+
+
+	-Dónde estamos titulo + direccion en forma de descricpión y un boton de como llegar con google maps
+
+	-Footer logo a la izquierda + texto breve debajo, dos secciones con donde estamos + direccion y contacto a la derecha
+	pequeño texto debajo
+
+Las páginas que irán en PHP son aquellas que se reutilicen es decir el header, el footer de cara a un futuro cambio en la página que 
+pase a ser distintas páginas y no una landing no hay que hacerlo de nuevo, también irán los productos con php.
+
+El index (hero) se hará con html y contendrá el resto de secciones de la web, Presentación + por qué elegir, Contacto, Dónde estamos.

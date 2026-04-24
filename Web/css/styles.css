@@ -1,6 +1,5 @@
 /* Variables */
 
-/*Quitar el nombre color y dejarlo simple, celarar titulos,etc como variable(same font-size) y cambiar de min a max las querys*/
 :root {
     --primary-red: #BF1E2D ;
     --primary-red-dark: #A41526;
@@ -371,16 +370,23 @@ main {
 
 /* Nosotros */
 .nosotros {
-    background: var(--background-white);
+    background: linear-gradient(
+        180deg,
+        var(--background-soft) 0,
+        var(--background-soft) 54%,
+        var(--background-white) 54%,
+        var(--background-white) 100%
+    );
 }
 
 .nosotros__tradicion {
     max-width: var(--container);
     margin: 0 auto;
-    padding: 44px 24px 22px;
+    padding: 56px 24px 48px;
     display: grid;
     gap: 28px;
     align-items: center;
+    position: relative;
 }
 
 .nosotros__logo {
@@ -393,20 +399,7 @@ main {
 }
 
 .nosotros__texto {
-    position: relative;
-    padding-top: 18px;
     text-align: center;
-}
-
-.nosotros__texto::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 1px;
-    height: 54px;
-    background: color-mix(in srgb, var(--primary-red) 20%, transparent);
-    transform: translateX(-50%);
 }
 
 .nosotros__texto h2,
@@ -437,11 +430,28 @@ main {
     font-size: var(--fs-body);
 }
 
+.nosotros__tradicion::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 1px;
+    height: 34px;
+    background: color-mix(in srgb, var(--text-main) 22%, transparent);
+    transform: translateX(-50%);
+}
+
 .nosotros__elegir,
 .cta {
     max-width: var(--container);
     margin: 0 auto;
-    padding: 34px 24px 52px;
+    padding: 42px 24px 52px;
+}
+
+.nosotros__elegir {
+    background: var(--background-white);
+    box-shadow: 0 0 0 100vmax var(--background-white);
+    clip-path: inset(0 -100vmax);
 }
 
 .section-heading {
@@ -480,7 +490,7 @@ main {
 .nosotros__cards {
     display: grid;
     gap: 28px;
-    margin-top: 36px;
+    margin-top: 40px;
 }
 
 .nosotros__card {
@@ -1083,20 +1093,22 @@ main {
     .nosotros__tradicion {
         grid-template-columns: 1fr;
         padding-top: 44px;
-        padding-bottom: 22px;
+        padding-bottom: 34px;
     }
 
     .nosotros__texto {
         text-align: left;
     }
 
-    .nosotros__texto::before {
-        left: 0;
-        transform: none;
-    }
-
     .nosotros__texto p {
         margin: 14px 0 0;
+    }
+
+    .nosotros__tradicion::after {
+        left: 50%;
+        bottom: -10px;
+        height: 24px;
+        transform: translateX(-50%);
     }
 
     .nosotros__cards {

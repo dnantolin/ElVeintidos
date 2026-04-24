@@ -1,19 +1,33 @@
 /* Variables */
+
+/*Quitar el nombre color y dejarlo simple, celarar titulos,etc como variable(same font-size) y cambiar de min a max las querys*/
 :root {
-    --color-primary-red: #c62033;
-    --color-primary-red-dark: #a41526;
-    --color-background-soft: #f4f1ed;
-    --color-background-white: #fcfbf8;
-    --color-background-dark: #181818;
-    --color-text-main: #2f2d2b;
-    --color-text-soft: #7f7a76;
-    --color-text-muted: #a7a19b;
-    --color-gold: #c9a96e;
-    --color-green: #26d366;
-    --color-border-soft: #e6e0d9;
-    --shadow-card: 0 16px 42px color-mix(in srgb, var(--color-text-main) 8%, transparent);
+    --primary-red: #BF1E2D ;
+    --primary-red-dark: #A41526;
+    --background-soft: #F2F0ED ;
+    --background-white: #FDFCFB ;
+    --background-dark: #1A1A1A ;
+    --text-main: #2F2D2B;
+    --text-soft: #7F7A76;
+    --text-muted: #A7A19B;
+    --gold: #C9A96E ;
+    --green: #25D366;
+    --border-soft: #E6E0D9;
+    --shadow-card: 0 16px 42px color-mix(in srgb, var(--text-main) 8%, transparent);
     --font-title: "Cormorant Garamond", serif;
     --font-body: "Montserrat", sans-serif;
+    --fs-caption: 9px; /* texto pequeño */
+    --fs-overline: 10px; /* subtitulo fino */
+    --fs-label: 11px; /* texto boton */
+    --fs-body: 12px; /* texto base */
+    --fs-body-lg: 14px; /* texto destacado */
+    --fs-button-mobile: 16px; /* boton movil */
+    --fs-note: 19px; /* nota especial */
+    --fs-title-card: 24px; /* titulo card */
+    --fs-title-product: 28px; /* titulo producto */
+    --fs-display-backdrop: 46px; /* texto decorativo */
+    --fs-title-section: clamp(2.2rem, 8vw, 4rem); /* titulo seccion */
+    --fs-title-hero: clamp(3rem, 11vw, 5rem); /* titulo hero */
     --container: 1280px;
 }
 
@@ -29,8 +43,8 @@ html {
 body {
     margin: 0;
     font-family: var(--font-body);
-    color: var(--color-text-main);
-    background: var(--color-background-white);
+    color: var(--text-main);
+    background: var(--background-white);
 }
 
 body.menu-open {
@@ -57,8 +71,8 @@ main {
     align-items: center;
     justify-content: space-between;
     padding: 0 16px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-text-main) 8%, transparent);
-    background: color-mix(in srgb, var(--color-background-white) 96%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
+    background: color-mix(in srgb, var(--background-white) 96%, transparent);
     position: sticky;
     top: 0;
     z-index: 40;
@@ -89,14 +103,14 @@ main {
 
 .header__nav a {
     text-decoration: none;
-    font-size: 10px;
+    font-size: var(--fs-overline);
     letter-spacing: 0.2em;
-    color: var(--color-text-main);
+    color: var(--text-main);
 }
 
 .header__contact-link {
-    background: var(--color-primary-red);
-    color: var(--color-background-white) !important;
+    background: var(--primary-red);
+    color: var(--background-white) !important;
     padding: 12px 18px;
     font-weight: 700;
 }
@@ -118,7 +132,7 @@ main {
 .header__menu-toggle span {
     width: 22px;
     height: 2px;
-    background: var(--color-text-main);
+    background: var(--text-main);
     display: block;
 }
 
@@ -128,8 +142,8 @@ main {
     z-index: 100;
     background: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--color-background-white) 98%, transparent),
-        color-mix(in srgb, var(--color-background-soft) 98%, transparent)
+        color-mix(in srgb, var(--background-white) 98%, transparent),
+        color-mix(in srgb, var(--background-soft) 98%, transparent)
     );
     padding: 18px 18px 32px;
 }
@@ -151,16 +165,16 @@ main {
 .header__menu-close {
     font-size: 40px;
     line-height: 1;
-    color: var(--color-text-main);
+    color: var(--text-main);
 }
 
 .header__mobile-backdrop-text {
     position: absolute;
     inset: 80px 20px auto;
     font-family: var(--font-title);
-    font-size: 46px;
+    font-size: var(--fs-display-backdrop);
     line-height: 0.95;
-    color: color-mix(in srgb, var(--color-primary-red) 4%, transparent);
+    color: color-mix(in srgb, var(--primary-red) 4%, transparent);
     pointer-events: none;
 }
 
@@ -176,15 +190,15 @@ main {
 
 .header__mobile-menu a {
     text-decoration: none;
-    font-size: 24px;
+    font-size: var(--fs-title-card);
     letter-spacing: 0.18em;
 }
 
 .header__mobile-contact-btn {
-    background: var(--color-primary-red);
-    color: var(--color-background-white);
+    background: var(--primary-red);
+    color: var(--background-white);
     padding: 14px 22px;
-    font-size: 16px;
+    font-size: var(--fs-button-mobile);
     font-weight: 700;
 }
 
@@ -195,12 +209,12 @@ main {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: var(--color-green);
-    color: var(--color-background-white);
+    background: var(--green);
+    color: var(--background-white);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-green) 35%, transparent);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--green) 35%, transparent);
 }
 
 .header__mobile-whatsapp svg {
@@ -210,7 +224,7 @@ main {
 
 /* Hero */
 .hero {
-    background: var(--color-background-soft);
+    background: var(--background-soft);
     display: grid;
 }
 
@@ -226,8 +240,8 @@ main {
 .hero__subtitle,
 .section-heading__eyebrow {
     margin: 0 0 14px;
-    color: var(--color-primary-red);
-    font-size: 10px;
+    color: var(--primary-red);
+    font-size: var(--fs-overline);
     letter-spacing: 0.28em;
     font-weight: 700;
 }
@@ -236,9 +250,10 @@ main {
     margin: 0;
     font-family: var(--font-title);
     font-weight: 300;
-    font-size: clamp(3rem, 11vw, 5rem);
+    font-size: var(--fs-title-hero);
     line-height: 0.96;
-    color: var(--color-primary-red);
+    color: var(--primary-red);
+    max-width: 10ch;
 }
 
 .hero__title span {
@@ -247,7 +262,7 @@ main {
 
 .hero__title strong {
     display: inline-block;
-    color: var(--color-text-main);
+    color: var(--text-main);
     font-style: normal;
     font-weight: 300;
 }
@@ -260,9 +275,9 @@ main {
 .cta__note,
 .visita__text,
 .footer p {
-    color: var(--color-text-soft);
+    color: var(--text-soft);
     line-height: 1.8;
-    font-size: 12px;
+    font-size: var(--fs-body);
 }
 
 .hero__description {
@@ -279,7 +294,7 @@ main {
     justify-content: center;
     gap: 10px;
     text-decoration: none;
-    font-size: 11px;
+    font-size: var(--fs-label);
     letter-spacing: 0.14em;
     font-weight: 700;
 }
@@ -287,8 +302,8 @@ main {
 .hero__button {
     margin-top: 24px;
     padding: 14px 18px;
-    background: var(--color-green);
-    color: var(--color-background-white);
+    background: var(--green);
+    color: var(--background-white);
 }
 
 .hero__button svg {
@@ -315,17 +330,17 @@ main {
     position: absolute;
     left: 16px;
     bottom: 18px;
-    background: var(--color-primary-red);
-    color: var(--color-background-white);
+    background: var(--primary-red);
+    color: var(--background-white);
     padding: 10px 16px;
     font-family: var(--font-title);
     font-style: italic;
-    font-size: 14px;
+    font-size: var(--fs-body-lg);
 }
 
 /* Beneficios */
 .beneficios {
-    background: var(--color-primary-red);
+    background: var(--primary-red);
 }
 
 .beneficios__list {
@@ -337,11 +352,11 @@ main {
     justify-content: center;
     gap: 14px 48px;
     flex-wrap: wrap;
-    color: var(--color-background-white);
+    color: var(--background-white);
 }
 
 .beneficios__item {
-    font-size: 9px;
+    font-size: var(--fs-caption);
     font-weight: 700;
     letter-spacing: 0.18em;
     position: relative;
@@ -351,12 +366,12 @@ main {
     content: "•";
     position: absolute;
     right: -27px;
-    color: color-mix(in srgb, var(--color-background-white) 70%, transparent);
+    color: color-mix(in srgb, var(--background-white) 70%, transparent);
 }
 
 /* Nosotros */
 .nosotros {
-    background: var(--color-background-white);
+    background: var(--background-white);
 }
 
 .nosotros__tradicion {
@@ -380,44 +395,46 @@ main {
 .nosotros__texto {
     position: relative;
     padding-top: 18px;
+    text-align: center;
 }
 
 .nosotros__texto::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 0;
+    left: 50%;
     width: 1px;
     height: 54px;
-    background: color-mix(in srgb, var(--color-primary-red) 20%, transparent);
+    background: color-mix(in srgb, var(--primary-red) 20%, transparent);
+    transform: translateX(-50%);
 }
 
 .nosotros__texto h2,
 .section-heading__title {
     margin: 0;
     font-family: var(--font-title);
-    font-size: clamp(2.2rem, 8vw, 4rem);
+    font-size: var(--fs-title-section);
     font-weight: 300;
     line-height: 1;
 }
 
 .nosotros__texto h2 {
-    color: var(--color-text-main);
+    color: var(--text-main);
 }
 
 .nosotros__texto h2 span,
 .section-heading__title span,
 .cta .section-heading__title span {
-    color: var(--color-primary-red);
+    color: var(--primary-red);
     font-style: italic;
 }
 
 .nosotros__texto p {
     max-width: 430px;
-    margin: 14px 0 0;
-    color: var(--color-text-soft);
+    margin: 14px auto 0;
+    color: var(--text-soft);
     line-height: 1.9;
-    font-size: 12px;
+    font-size: var(--fs-body);
 }
 
 .nosotros__elegir,
@@ -437,17 +454,17 @@ main {
 
 .section-heading--inverse .section-heading__eyebrow,
 .section-heading--inverse .section-heading__title {
-    color: var(--color-background-white);
+    color: var(--background-white);
 }
 
 .section-heading--inverse .section-heading__title span {
-    color: var(--color-gold);
+    color: var(--gold);
 }
 
 .section-heading__divider {
     width: 40px;
     height: 2px;
-    background: var(--color-primary-red);
+    background: var(--primary-red);
     margin-top: 14px;
 }
 
@@ -457,7 +474,7 @@ main {
 }
 
 .section-heading--inverse .section-heading__divider {
-    background: var(--color-gold);
+    background: var(--gold);
 }
 
 .nosotros__cards {
@@ -476,20 +493,20 @@ main {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--color-background-soft);
+    background: var(--background-soft);
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 26px;
-    color: var(--color-primary-red);
+    color: var(--primary-red);
 }
 
 .nosotros__icon-wrapper--red {
-    background: var(--color-primary-red);
-    color: var(--color-background-white);
+    background: var(--primary-red);
+    color: var(--background-white);
     width: 74px;
     height: 74px;
-    box-shadow: 0 16px 32px color-mix(in srgb, var(--color-primary-red) 24%, transparent);
+    box-shadow: 0 16px 32px color-mix(in srgb, var(--primary-red) 24%, transparent);
 }
 
 .nosotros__icon-wrapper svg {
@@ -501,15 +518,15 @@ main {
 .nosotros__title {
     margin: 0 0 12px;
     font-family: var(--font-title);
-    font-size: 24px;
+    font-size: var(--fs-title-card);
     font-weight: 400;
 }
 
 .nosotros__description {
     margin: 0;
-    color: var(--color-text-soft);
+    color: var(--text-soft);
     line-height: 1.9;
-    font-size: 12px;
+    font-size: var(--fs-body);
 }
 
 /* Productos */
@@ -518,15 +535,15 @@ main {
 }
 
 .productos--light {
-    background: var(--color-background-soft);
+    background: var(--background-soft);
 }
 
 .productos--red {
-    background: var(--color-primary-red);
+    background: var(--primary-red);
 }
 
 .productos--compact {
-    background: var(--color-background-white);
+    background: var(--background-white);
 }
 
 .productos__inner {
@@ -538,13 +555,13 @@ main {
 .productos__heading {
     margin: 10px 0 0;
     text-align: center;
-    font-size: 11px;
+    font-size: var(--fs-label);
     letter-spacing: 0.22em;
     font-weight: 700;
 }
 
 .productos--red .productos__heading {
-    color: var(--color-background-white);
+    color: var(--background-white);
 }
 
 .productos__description,
@@ -564,14 +581,14 @@ main {
     margin-top: 16px;
     font-family: var(--font-title);
     font-style: italic;
-    font-size: 19px;
-    color: var(--color-text-soft);
+    font-size: var(--fs-note);
+    color: var(--text-soft);
 }
 
 .productos--red .productos__description,
 .productos--red .productos__note,
 .productos--red .productos__availability {
-    color: color-mix(in srgb, var(--color-background-white) 82%, transparent);
+    color: color-mix(in srgb, var(--background-white) 82%, transparent);
 }
 
 .productos__slider {
@@ -597,14 +614,14 @@ main {
 .producto-card {
     flex: 0 0 calc(100% - 8px);
     min-width: calc(100% - 8px);
-    background: var(--color-background-white);
-    border: 1px solid var(--color-border-soft);
+    background: var(--background-white);
+    border: 1px solid var(--border-soft);
     box-shadow: var(--shadow-card);
 }
 
 .productos--red .producto-card {
     box-shadow: none;
-    border-color: color-mix(in srgb, var(--color-background-white) 18%, transparent);
+    border-color: color-mix(in srgb, var(--background-white) 18%, transparent);
 }
 
 .producto-card__media {
@@ -615,10 +632,10 @@ main {
     position: absolute;
     top: 10px;
     left: 10px;
-    background: var(--color-primary-red);
-    color: var(--color-background-white);
+    background: var(--primary-red);
+    color: var(--background-white);
     padding: 4px 10px;
-    font-size: 9px;
+    font-size: var(--fs-caption);
     letter-spacing: 0.18em;
     font-weight: 700;
 }
@@ -635,8 +652,8 @@ main {
 
 .producto-card__type {
     margin: 0;
-    color: var(--color-primary-red);
-    font-size: 9px;
+    color: var(--primary-red);
+    font-size: var(--fs-caption);
     letter-spacing: 0.28em;
     font-weight: 700;
 }
@@ -644,16 +661,16 @@ main {
 .producto-card__title {
     margin: 10px 0 0;
     font-family: var(--font-title);
-    font-size: 28px;
+    font-size: var(--fs-title-product);
     font-weight: 300;
     line-height: 1;
 }
 
 .producto-card__description {
     margin: 12px 0 0;
-    color: var(--color-text-soft);
+    color: var(--text-soft);
     line-height: 1.8;
-    font-size: 12px;
+    font-size: var(--fs-body);
     min-height: 64px;
 }
 
@@ -666,16 +683,16 @@ main {
 }
 
 .producto-card__origin {
-    color: var(--color-text-muted);
-    font-size: 9px;
+    color: var(--text-muted);
+    font-size: var(--fs-caption);
     letter-spacing: 0.18em;
     font-weight: 700;
 }
 
 .producto-card__button {
     padding: 9px 12px;
-    background: var(--color-primary-red);
-    color: var(--color-background-white);
+    background: var(--primary-red);
+    color: var(--background-white);
 }
 
 .producto-card__button svg {
@@ -686,8 +703,8 @@ main {
 
 .productos--compact .producto-card__button {
     background: transparent;
-    color: var(--color-green);
-    border: 1px solid var(--color-green);
+    color: var(--green);
+    border: 1px solid var(--green);
 }
 
 .productos__controls {
@@ -701,17 +718,17 @@ main {
 .productos__arrow {
     width: 34px;
     height: 34px;
-    border: 1px solid color-mix(in srgb, var(--color-text-main) 28%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-main) 28%, transparent);
     border-radius: 50%;
     background: transparent;
     font-size: 20px;
-    color: var(--color-text-main);
+    color: var(--text-main);
     cursor: pointer;
 }
 
 .productos--red .productos__arrow {
-    border-color: color-mix(in srgb, var(--color-background-white) 45%, transparent);
-    color: var(--color-background-white);
+    border-color: color-mix(in srgb, var(--background-white) 45%, transparent);
+    color: var(--background-white);
 }
 
 .productos__arrow:disabled {
@@ -729,22 +746,22 @@ main {
     height: 6px;
     border: 0;
     border-radius: 999px;
-    background: var(--color-border-soft);
+    background: var(--border-soft);
     padding: 0;
     transition: width 0.2s ease, background-color 0.2s ease;
 }
 
 .productos__dot.is-active {
     width: 18px;
-    background: var(--color-primary-red);
+    background: var(--primary-red);
 }
 
 .productos--red .productos__dot {
-    background: color-mix(in srgb, var(--color-background-white) 35%, transparent);
+    background: color-mix(in srgb, var(--background-white) 35%, transparent);
 }
 
 .productos--red .productos__dot.is-active {
-    background: var(--color-background-white);
+    background: var(--background-white);
 }
 
 .productos__availability {
@@ -765,8 +782,8 @@ main {
 .cta__button {
     margin-top: 22px;
     padding: 14px 22px;
-    background: var(--color-primary-red);
-    color: var(--color-background-white);
+    background: var(--primary-red);
+    color: var(--background-white);
 }
 
 .cta__button svg {
@@ -780,8 +797,8 @@ main {
 
 /* Visita */
 .visita {
-    background: var(--color-primary-red);
-    color: var(--color-background-white);
+    background: var(--primary-red);
+    color: var(--background-white);
     text-align: center;
     padding: 56px 24px;
 }
@@ -789,17 +806,17 @@ main {
 .visita__text {
     max-width: 500px;
     margin: 16px auto 0;
-    color: color-mix(in srgb, var(--color-background-white) 88%, transparent);
+    color: color-mix(in srgb, var(--background-white) 88%, transparent);
 }
 
 .visita__button {
     margin-top: 24px;
     padding: 14px 30px;
-    border: 1px solid color-mix(in srgb, var(--color-background-white) 32%, transparent);
-    color: var(--color-background-white);
+    border: 1px solid color-mix(in srgb, var(--background-white) 32%, transparent);
+    color: var(--background-white);
     min-width: 366px;
     gap: 10px;
-    background: color-mix(in srgb, var(--color-background-white) 3%, transparent);
+    background: color-mix(in srgb, var(--background-white) 3%, transparent);
 }
 
 .visita__button svg {
@@ -810,8 +827,8 @@ main {
 
 /* Footer */
 .footer {
-    background: var(--color-background-dark);
-    color: var(--color-background-white);
+    background: var(--background-dark);
+    color: var(--background-white);
 }
 
 .footer__inner {
@@ -829,8 +846,8 @@ main {
 
 .footer__column h3 {
     margin: 0 0 14px;
-    color: var(--color-primary-red);
-    font-size: 10px;
+    color: var(--primary-red);
+    font-size: var(--fs-overline);
     letter-spacing: 0.24em;
     font-weight: 700;
 }
@@ -838,68 +855,168 @@ main {
 .footer__column p,
 .footer__brand p {
     margin: 0 0 8px;
-    color: color-mix(in srgb, var(--color-background-white) 72%, transparent);
-    font-size: 12px;
+    color: color-mix(in srgb, var(--background-white) 72%, transparent);
+    font-size: var(--fs-body);
     line-height: 1.8;
 }
 
 .footer__bottom {
-    border-top: 1px solid color-mix(in srgb, var(--color-background-white) 7%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--background-white) 7%, transparent);
     padding: 14px 24px;
     display: flex;
     flex-direction: column;
     gap: 6px;
     max-width: var(--container);
     margin: 0 auto;
-    color: color-mix(in srgb, var(--color-background-white) 46%, transparent);
-    font-size: 10px;
+    color: color-mix(in srgb, var(--background-white) 46%, transparent);
+    font-size: var(--fs-overline);
+}
+
+/* Base desktop */
+.header {
+    padding: 0 30px;
+}
+
+.header__menu-toggle {
+    display: none;
+}
+
+.header__nav {
+    display: block;
+}
+
+.header__nav ul {
+    gap: 28px;
+}
+
+.hero {
+    grid-template-columns: minmax(380px, 1fr) minmax(380px, 1.02fr);
+    min-height: 640px;
+}
+
+.hero__text {
+    padding: 92px 56px 72px;
+}
+
+.hero__title {
+    font-size: clamp(3.6rem, 6vw, 6rem);
+    line-height: 0.92;
+    max-width: 8.2ch;
+}
+
+.hero__description {
+    max-width: 500px;
+}
+
+.hero__image {
+    min-height: 640px;
+}
+
+.hero__badge {
+    left: 0;
+    bottom: 26px;
+}
+
+.nosotros__tradicion {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 56px;
+    padding-bottom: 40px;
+}
+
+.nosotros__cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+}
+
+.producto-card {
+    flex: 0 0 calc(33.333% - 11px);
+    min-width: calc(33.333% - 11px);
+}
+
+.productos--compact .producto-card {
+    flex-basis: calc(25% - 12px);
+    min-width: calc(25% - 12px);
+}
+
+.footer__inner {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    align-items: start;
+}
+
+.footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+/* Responsive laptop */
+@media (max-width: 1199px) {
+    .header {
+        padding: 0 24px;
+    }
+
+    .header__nav ul {
+        gap: 24px;
+    }
+
+    .hero {
+        grid-template-columns: minmax(320px, 0.95fr) minmax(320px, 1fr);
+    }
+
+    .hero__text {
+        padding: 80px 36px 60px;
+    }
+
+    .hero__title {
+        font-size: clamp(3.2rem, 7vw, 5.4rem);
+        max-width: 8.4ch;
+    }
+
+    .hero__description {
+        max-width: 420px;
+    }
+
+    .productos__inner,
+    .cta,
+    .nosotros__elegir {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .footer__inner {
+        gap: 24px;
+    }
 }
 
 /* Responsive tablet */
-@media (min-width: 768px) {
+@media (max-width: 1023px) {
     .header {
         padding: 0 28px;
     }
 
-    .header__menu-toggle {
-        display: none;
-    }
-
-    .header__nav {
-        display: block;
+    .header__nav ul {
+        gap: 20px;
     }
 
     .hero {
-        grid-template-columns: minmax(380px, 1fr) minmax(380px, 1.02fr);
-        min-height: 640px;
+        grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr);
+        min-height: 520px;
     }
 
     .hero__text {
-        padding: 110px 48px 80px;
+        padding: 64px 28px 48px;
+    }
+
+    .hero__title {
+        font-size: clamp(3rem, 8vw, 4.8rem);
+        max-width: 8.5ch;
+    }
+
+    .hero__description {
+        max-width: 360px;
     }
 
     .hero__image {
-        min-height: 640px;
-    }
-
-    .hero__badge {
-        left: 0;
-        bottom: 26px;
-    }
-
-    .nosotros__tradicion {
-        grid-template-columns: 1fr 1fr;
-        padding-top: 56px;
-        padding-bottom: 40px;
-    }
-
-    .nosotros__texto {
-        padding-left: 48px;
-    }
-
-    .nosotros__cards {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 34px;
+        min-height: 520px;
     }
 
     .producto-card {
@@ -907,46 +1024,114 @@ main {
         min-width: calc(50% - 8px);
     }
 
-    .footer__inner {
-        grid-template-columns: 1.2fr 1fr 1fr;
-        align-items: start;
-    }
-
-    .footer__bottom {
-        flex-direction: row;
-        justify-content: space-between;
+    .productos--compact .producto-card {
+        flex-basis: calc(50% - 8px);
+        min-width: calc(50% - 8px);
     }
 }
 
-/* Responsive desktop */
-@media (min-width: 1024px) {
+/* Responsive movil */
+@media (max-width: 767px) {
     .header {
-        padding: 0 30px;
+        padding: 0 16px;
     }
 
-    .header__nav ul {
-        gap: 28px;
+    .header__nav {
+        display: none;
+    }
+
+    .header__menu-toggle {
+        display: inline-flex;
+    }
+
+    .header__mobile-backdrop-text {
+        font-size: 34px;
+    }
+
+    .header__mobile-menu ul {
+        margin-top: 140px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
     }
 
     .hero__text {
-        padding: 120px 58px 88px;
+        padding: 46px 24px 38px;
     }
 
     .hero__title {
-        max-width: 470px;
+        font-size: clamp(3.1rem, 11vw, 5.2rem);
+        line-height: 0.94;
+        max-width: 8.6ch;
     }
 
     .hero__description {
-        max-width: 440px;
+        max-width: 28ch;
+    }
+
+    .hero__image {
+        min-height: 300px;
+    }
+
+    .hero__badge {
+        left: 16px;
+        bottom: 18px;
+    }
+
+    .nosotros__tradicion {
+        grid-template-columns: 1fr;
+        padding-top: 44px;
+        padding-bottom: 22px;
+    }
+
+    .nosotros__texto {
+        text-align: left;
+    }
+
+    .nosotros__texto::before {
+        left: 0;
+        transform: none;
+    }
+
+    .nosotros__texto p {
+        margin: 14px 0 0;
+    }
+
+    .nosotros__cards {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .productos__inner,
+    .cta,
+    .nosotros__elegir {
+        padding-left: 24px;
+        padding-right: 24px;
     }
 
     .producto-card {
-        flex: 0 0 calc(33.333% - 11px);
-        min-width: calc(33.333% - 11px);
+        flex: 0 0 calc(100% - 8px);
+        min-width: calc(100% - 8px);
     }
 
     .productos--compact .producto-card {
-        flex-basis: calc(25% - 12px);
-        min-width: calc(25% - 12px);
+        flex-basis: calc(100% - 8px);
+        min-width: calc(100% - 8px);
+    }
+
+    .footer__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .visita__button {
+        min-width: 0;
+        width: 100%;
     }
 }

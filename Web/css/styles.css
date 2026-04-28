@@ -252,7 +252,8 @@ main {
     font-size: var(--fs-title-hero);
     line-height: 0.96;
     color: var(--primary-red);
-    max-width: 10ch;
+    max-width: 11ch;
+    font-style: italic;
 }
 
 .hero__title span {
@@ -430,17 +431,6 @@ main {
     font-size: var(--fs-body);
 }
 
-.nosotros__tradicion::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -14px;
-    width: 1px;
-    height: 34px;
-    background: color-mix(in srgb, var(--text-main) 22%, transparent);
-    transform: translateX(-50%);
-}
-
 .nosotros__elegir,
 .cta {
     max-width: var(--container);
@@ -449,9 +439,17 @@ main {
 }
 
 .nosotros__elegir {
+    width: 100%;
+    max-width: none;
+    margin: 0;
     background: var(--background-white);
-    box-shadow: 0 0 0 100vmax var(--background-white);
-    clip-path: inset(0 -100vmax);
+}
+
+.nosotros__elegir > .section-heading,
+.nosotros__cards {
+    max-width: var(--container);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .section-heading {
@@ -909,9 +907,9 @@ main {
 }
 
 .hero__title {
-    font-size: clamp(3.6rem, 6vw, 6rem);
-    line-height: 0.92;
-    max-width: 8.2ch;
+    font-size: clamp(4.1rem, 6.8vw, 6.9rem);
+    line-height: 0.9;
+    max-width: 15ch;
 }
 
 .hero__description {
@@ -977,8 +975,8 @@ main {
     }
 
     .hero__title {
-        font-size: clamp(3.2rem, 7vw, 5.4rem);
-        max-width: 8.4ch;
+        font-size: clamp(3.7rem, 7.2vw, 5.8rem);
+        max-width: 10ch;
     }
 
     .hero__description {
@@ -1017,8 +1015,8 @@ main {
     }
 
     .hero__title {
-        font-size: clamp(3rem, 8vw, 4.8rem);
-        max-width: 8.5ch;
+        font-size: clamp(3.3rem, 8.2vw, 5.1rem);
+        max-width: 9.8ch;
     }
 
     .hero__description {
@@ -1072,9 +1070,9 @@ main {
     }
 
     .hero__title {
-        font-size: clamp(3.1rem, 11vw, 5.2rem);
+        font-size: clamp(3.3rem, 11vw, 5.4rem);
         line-height: 0.94;
-        max-width: 8.6ch;
+        max-width: 9.8ch;
     }
 
     .hero__description {

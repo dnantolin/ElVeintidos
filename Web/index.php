@@ -1,4 +1,9 @@
 <?php
+require_once './includes/db.php';
+require_once './data/producto.php';
+?>
+
+<?php
 // Configuracion general
 $whatsappUrl = 'https://wa.me/34916122208';
 
@@ -52,7 +57,7 @@ $productosSections = [
                 'titulo' => 'Lomo Ibérico Bellota',
                 'descripcion' => 'Lomo entero de cerdo ibérico de bellota, adobado con pimentón de la Vera y especias. Curación lenta que realza su veteado y sabor.',
                 'origen' => 'EXTREMADURA',
-                'imagen' => './images/prod03.png',
+                'imagen' => './images/productos/otros/prod03.png',
                 'alt' => 'Lomo ibérico bellota',
                 'enlace' => $whatsappUrl,
             ],
@@ -62,7 +67,7 @@ $productosSections = [
                 'titulo' => 'Queso Idiazabal Ahumado',
                 'descripcion' => 'Queso vasco de leche cruda de oveja latxa, con ahumado natural en haya y cerezo. Corteza marrón oscura y pasta cremosa de sabor persistente.',
                 'origen' => 'D.O. IDIAZABAL',
-                'imagen' => './images/prod04.png',
+                'imagen' => './images/productos/quesos/prod04.png',
                 'alt' => 'Queso idiazabal ahumado',
                 'enlace' => $whatsappUrl,
             ],
@@ -72,7 +77,7 @@ $productosSections = [
                 'titulo' => 'Chorizo Ibérico Cular Bellota',
                 'descripcion' => 'Chorizo noble elaborado con carne ibérica y curación prolongada, con pimentón, ajo y un punto ahumado equilibrado.',
                 'origen' => 'SIERRA DE HUELVA',
-                'imagen' => './images/prod05.png',
+                'imagen' => './images/productos/otros/prod05.png',
                 'alt' => 'Chorizo ibérico cular bellota',
                 'enlace' => $whatsappUrl,
             ],
@@ -95,7 +100,7 @@ $productosSections = [
                 'titulo' => 'Jamón Ibérico de Bellota 100%',
                 'descripcion' => 'Criado en libertad en dehesas de encinar. Curado un mínimo de 36 meses. Sabor profundo, grasa infiltrada y aroma inigualable.',
                 'origen' => 'D.O. GUIJUELO',
-                'imagen' => './images/prod01.png',
+                'imagen' => './images/productos/jamones/prod01.png',
                 'alt' => 'Jamón ibérico de bellota',
                 'enlace' => $whatsappUrl,
             ],
@@ -105,7 +110,7 @@ $productosSections = [
                 'titulo' => 'Queso Manchego Curado Extra',
                 'descripcion' => 'Elaborado con leche cruda de oveja manchega. Curación de 12 meses que concentra sus aromas a hierba y su textura firme y granulada.',
                 'origen' => 'D.O. LA MANCHA',
-                'imagen' => './images/prod02.png',
+                'imagen' => './images/productos/quesos/prod02.png',
                 'alt' => 'Queso manchego curado extra',
                 'enlace' => $whatsappUrl,
             ],
@@ -115,7 +120,7 @@ $productosSections = [
                 'titulo' => 'Lomo Ibérico Bellota',
                 'descripcion' => 'Lomo entero de cerdo ibérico de bellota, adobado con pimentón de la Vera y especias. Curación lenta que realza su veteado y sabor.',
                 'origen' => 'EXTREMADURA',
-                'imagen' => './images/prod03.png',
+                'imagen' => './images/productos/otros/prod03.png',
                 'alt' => 'Lomo ibérico bellota',
                 'enlace' => $whatsappUrl,
             ],
@@ -138,7 +143,7 @@ $productosSections = [
                 'titulo' => 'Lomo Ibérico de Bellota',
                 'descripcion' => 'Lomo de cerdo ibérico de bellota, adobado con pimentón de la Vera. Sabor profundo y grasa infiltrada.',
                 'origen' => 'EXTREMADURA',
-                'imagen' => './images/prod03.png',
+                'imagen' => './images/productos/otros/prod03.png',
                 'alt' => 'Lomo ibérico de bellota',
                 'enlace' => $whatsappUrl,
             ],
@@ -148,7 +153,7 @@ $productosSections = [
                 'titulo' => 'Paté Ibérico de Bellota',
                 'descripcion' => 'Paté artesano de Berzal Hnos. elaborado con cerdo ibérico de bellota. Textura cremosa y sabor intenso.',
                 'origen' => 'CUENCA',
-                'imagen' => './images/prod04.png',
+                'imagen' => './images/productos/quesos/prod04.png',
                 'alt' => 'Paté ibérico de bellota',
                 'enlace' => $whatsappUrl,
             ],
@@ -158,7 +163,7 @@ $productosSections = [
                 'titulo' => 'Morcón Ibérico',
                 'descripcion' => 'Embutido de carne ibérica en tripa natural, curado lentamente. Sabor recio y complejo, con notas ahumadas.',
                 'origen' => 'SALAMANCA',
-                'imagen' => './images/prod05.png',
+                'imagen' => './images/productos/otros/prod05.png',
                 'alt' => 'Morcón ibérico',
                 'enlace' => $whatsappUrl,
             ],
@@ -168,7 +173,7 @@ $productosSections = [
                 'titulo' => 'Paté de Perdiz Artesano',
                 'descripcion' => 'Paté de perdiz elaborado por Berzal Hnos. con receta tradicional. Sabor delicado e intenso, ideal para tabla.',
                 'origen' => 'CUENCA',
-                'imagen' => './images/prod06.png',
+                'imagen' => './images/productos/pates/prod06.png',
                 'alt' => 'Paté de perdiz artesano',
                 'enlace' => $whatsappUrl,
             ],
@@ -280,8 +285,12 @@ $productosSections = [
 
         <!-- Productos -->
         <?php foreach ($productosSections as $sliderSection): ?>
-            <?php include './includes/productos.php'; ?>
+            <?php
+            $productos = $productosPorSeccion[$sliderSection['id']] ?? [];
+            include './includes/productos.php';
+            ?>
         <?php endforeach; ?>
+
 
         <!-- CTA -->
         <section class="cta" id="contacto">
@@ -322,4 +331,5 @@ $productosSections = [
     <!-- Scripts -->
     <script src="./js/main.js"></script>
 </body>
+
 </html>

@@ -2,7 +2,7 @@
 <header class="header">
     <!-- Logo -->
     <a href="#" class="header__logo" aria-label="El Veintidós, inicio">
-        <img src="/ElVeintidos2.0/Web/images/logotipo-elveintidos-horizontal.png" alt="Logo El Veintidós">
+        <img src="./images/logotipo-elveintidos-horizontal.png" alt="Logo El Veintidós">
     </a>
 
     <!-- Navegacion desktop -->
@@ -28,7 +28,7 @@
     <!-- Cabecera menu movil -->
     <div class="header__mobile-top">
         <a href="#" class="header__logo header__logo--mobile" aria-label="El Veintidós, inicio">
-            <img src="/ElVeintidos2.0/Web/images/logotipo-elveintidos-horizontal.png" alt="Logo El Veintidós">
+            <img src="./images/logotipo-elveintidos-horizontal.png" alt="Logo El Veintidós">
         </a>
         <button class="header__menu-close" aria-label="Cerrar menú">×</button>
     </div>

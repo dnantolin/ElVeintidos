@@ -3,7 +3,7 @@
     <div class="footer__inner">
         <!-- Marca -->
         <div class="footer__brand">
-            <img src="/ElVeintidos2.0/Web/images/logo-footer-elveintidos-h-white.png" alt="El Veintidós">
+            <img src="./images/logo-footer-elveintidos-h-white.png" alt="El Veintidós">
             <p>Producto seleccionado. Calidad sin concesiones.</p>
         </div>
 

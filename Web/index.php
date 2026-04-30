@@ -39,7 +39,7 @@ $ventajas = [
 ];
 
 // Secciones de productos
-$productosSections = [
+$productosSections = isset($productosSections) ? $productosSections : [
     [
         'id' => 'productos',
         'theme' => 'light',

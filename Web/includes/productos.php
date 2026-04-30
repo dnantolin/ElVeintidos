@@ -1,27 +1,81 @@
+<?php
+$sliderSection = isset($sliderSection) && is_array($sliderSection) ? $sliderSection : [];
+$sliderSection = array_merge(
+    [
+        'id' => 'productos',
+        'theme' => 'light',
+        'eyebrow' => '',
+        'titlePrefix' => '',
+        'titleHighlight' => '',
+        'heading' => '',
+        'description' => '',
+        'note' => '',
+        'availability' => '',
+        'cards' => [],
+    ],
+    $sliderSection
+);
+
+$sectionCards = is_array($sliderSection['cards']) ? $sliderSection['cards'] : [];
+$productos = isset($productos) && is_array($productos) ? $productos : $sectionCards;
+$whatsappUrl = isset($whatsappUrl) && is_string($whatsappUrl) ? $whatsappUrl : '#';
+
+$sectionId = (string) $sliderSection['id'];
+$sectionTheme = (string) $sliderSection['theme'];
+$sectionEyebrow = (string) $sliderSection['eyebrow'];
+$sectionTitlePrefix = (string) $sliderSection['titlePrefix'];
+$sectionTitleHighlight = (string) $sliderSection['titleHighlight'];
+$sectionHeading = (string) $sliderSection['heading'];
+$sectionDescription = (string) $sliderSection['description'];
+$sectionNote = (string) $sliderSection['note'];
+$sectionAvailability = (string) $sliderSection['availability'];
+$sectionThemeTokens = preg_split('/\s+/', trim(strtolower($sectionTheme))) ?: [];
+$sectionThemeClasses = '';
+$sectionHasInverseHeading = false;
+
+foreach ($sectionThemeTokens as $themeToken) {
+    $themeToken = preg_replace('/[^a-z0-9-]/', '', $themeToken);
+
+    if ($themeToken === '') {
+        continue;
+    }
+
+    $sectionThemeClasses .= ' productos--' . $themeToken;
+
+    if ($themeToken === 'red') {
+        $sectionHasInverseHeading = true;
+    }
+}
+
+if ($sectionThemeClasses === '') {
+    $sectionThemeClasses = ' productos--light';
+}
+
+?>
 <!-- Seccion de productos -->
-<section class="productos productos--<?php echo htmlspecialchars($sliderSection['theme']); ?>" id="<?php echo htmlspecialchars($sliderSection['id']); ?>">
+<section class="productos<?php echo htmlspecialchars($sectionThemeClasses); ?>" id="<?php echo htmlspecialchars($sectionId); ?>">
     <div class="productos__inner">
         <!-- Encabezado -->
-        <div class="section-heading section-heading--center<?php echo strpos($sliderSection['theme'], 'red') !== false ? ' section-heading--inverse' : ''; ?>">
-            <p class="section-heading__eyebrow"><?php echo htmlspecialchars($sliderSection['eyebrow']); ?></p>
+        <div class="section-heading section-heading--center<?php echo $sectionHasInverseHeading ? ' section-heading--inverse' : ''; ?>">
+            <p class="section-heading__eyebrow"><?php echo htmlspecialchars($sectionEyebrow); ?></p>
             <h2 class="section-heading__title">
-                <?php echo htmlspecialchars($sliderSection['titlePrefix']); ?>
-                <span><?php echo htmlspecialchars($sliderSection['titleHighlight']); ?></span>
+                <?php echo htmlspecialchars($sectionTitlePrefix); ?>
+                <span><?php echo htmlspecialchars($sectionTitleHighlight); ?></span>
             </h2>
             <div class="section-heading__divider"></div>
         </div>
 
         <!-- Titulo auxiliar -->
-        <?php if ($sliderSection['heading'] !== ''): ?>
-            <p class="productos__heading"><?php echo htmlspecialchars($sliderSection['heading']); ?></p>
+        <?php if ($sectionHeading !== ''): ?>
+            <p class="productos__heading"><?php echo htmlspecialchars($sectionHeading); ?></p>
         <?php endif; ?>
 
         <!-- Descripcion -->
-        <p class="productos__description"><?php echo htmlspecialchars($sliderSection['description']); ?></p>
+        <p class="productos__description"><?php echo htmlspecialchars($sectionDescription); ?></p>
 
         <!-- Nota -->
-        <?php if ($sliderSection['note'] !== ''): ?>
-            <p class="productos__note"><?php echo htmlspecialchars($sliderSection['note']); ?></p>
+        <?php if ($sectionNote !== ''): ?>
+            <p class="productos__note"><?php echo htmlspecialchars($sectionNote); ?></p>
         <?php endif; ?>
 
         <!-- Slider -->
@@ -51,14 +105,21 @@
                         if ($productoImagen !== '' && $productoImagen[0] === '/' && !preg_match('/^\/\//', $productoImagen)) {
                             $productoImagen = '.' . $productoImagen;
                         }
+                        $productoImagenHover = str_replace('\\', '/', $producto['imagen_hover'] ?? '');
+                        if ($productoImagenHover !== '' && $productoImagenHover[0] === '/' && !preg_match('/^\/\//', $productoImagenHover)) {
+                            $productoImagenHover = '.' . $productoImagenHover;
+                        }
                         $productoAlt = $producto['alt_imagen'] ?? $producto['alt'] ?? $productoNombre;
-                        $productoEnlace = !empty($producto['enlace']) ? $producto['enlace'] : ($whatsappUrl ?? '#');
+                        $productoEnlace = !empty($producto['enlace']) ? $producto['enlace'] : $whatsappUrl;
                         ?>
                         <!-- Tarjeta de producto -->
-                        <article class="producto-card">
+                        <article class="producto-card<?php echo $productoImagenHover !== '' ? ' producto-card--has-hover' : ''; ?>">
                             <div class="producto-card__media">
                                 <span class="producto-card__badge"><?php echo htmlspecialchars($productoBadge); ?></span>
-                                <img class="producto-card__image" src="<?php echo htmlspecialchars($productoImagen); ?>" alt="<?php echo htmlspecialchars($productoAlt); ?>">
+                                <img class="producto-card__image producto-card__image--base" src="<?php echo htmlspecialchars($productoImagen); ?>" alt="<?php echo htmlspecialchars($productoAlt); ?>">
+                                <?php if ($productoImagenHover !== ''): ?>
+                                    <img class="producto-card__image producto-card__image--hover" src="<?php echo htmlspecialchars($productoImagenHover); ?>" alt="" aria-hidden="true">
+                                <?php endif; ?>
                             </div>
 
                             <div class="producto-card__content">
@@ -89,6 +150,6 @@
         </div>
 
         <!-- Disponibilidad -->
-        <p class="productos__availability"><?php echo htmlspecialchars($sliderSection['availability']); ?></p>
+        <p class="productos__availability"><?php echo htmlspecialchars($sectionAvailability); ?></p>
     </div>
 </section>

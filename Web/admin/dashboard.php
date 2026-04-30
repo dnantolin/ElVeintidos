@@ -22,6 +22,7 @@ $usuarioNombre = $_SESSION['usuario_nombre'] ?? 'Administrador';
 <p>Hola, <?php echo htmlspecialchars($usuarioNombre); ?></p>
 
 <p><a href="productos.php">Gestionar productos</a></p>
+<p><a href="categorias.php">Gestionar categorías</a></p>
 <p><a href="usuarios.php">Gestionar usuarios</a></p>
 
 <a href="logout.php">Cerrar sesión</a>

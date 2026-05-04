@@ -1,18 +1,22 @@
 <?php
 session_start();
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/layout.php';
 
 $error = '';
 
+// Si ya existe una sesión de administrador, no hace falta volver a pedir login.
 if (isset($_SESSION['usuario_id']) && strtolower(trim((string) ($_SESSION['usuario_rol'] ?? ''))) === 'admin') {
     header('Location: dashboard.php');
     exit;
 }
 
+// Procesa las credenciales enviadas desde el formulario.
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
+    // Busca el usuario por email usando una consulta preparada para evitar inyección SQL.
     $sql = "SELECT id_usuario, nombre_usuario, password_usuario, rol FROM usuarios WHERE email = ? LIMIT 1";
     $stmt = $conn->prepare($sql);
 
@@ -24,7 +28,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $usuario = $result->fetch_assoc();
         $rol = strtolower(trim((string) ($usuario['rol'] ?? '')));
 
+        // Solo permite entrar a usuarios administradores con contraseña válida.
         if ($usuario && $rol === 'admin' && password_verify($password, $usuario['password_usuario'])) {
+            // Cambia el identificador de sesión después del login para reducir riesgos de fijación de sesión.
             session_regenerate_id(true);
 
             $_SESSION['usuario_id'] = $usuario['id_usuario'];
@@ -38,33 +44,42 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         error_log('Error preparando login admin: ' . $conn->error);
     }
 
+    // Se muestra un mensaje genérico para no revelar si falló el email o la contraseña.
     $error = "Email o contraseña incorrectos";
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Login panel</title>
-</head>
-<body>
+<?php adminHead('Login panel'); ?>
 
-<h1>Panel de administración</h1>
+<body class="admin-login">
+    <main class="card border-0 shadow-sm admin-login__card">
+        <div class="card-body p-4 p-sm-5">
+            <p class="text-uppercase text-danger fw-semibold small mb-2">El Veintidós</p>
+            <h1 class="h3 mb-4">Panel de administración</h1>
 
-<?php if ($error): ?>
-    <p style="color:red;"><?php echo htmlspecialchars($error); ?></p>
-<?php endif; ?>
+            <?php if ($error): ?>
+                <div class="alert alert-danger" role="alert"><?php echo htmlspecialchars($error); ?></div>
+            <?php endif; ?>
 
-<form method="POST">
-    <label>Email</label>
-    <input type="email" name="email" required>
+            <form method="POST" class="vstack gap-3">
+                <div>
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" class="form-control" type="email" name="email" required autocomplete="email">
+                </div>
 
-    <label>Contraseña</label>
-    <input type="password" name="password" required>
+                <div>
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input id="password" class="form-control" type="password" name="password" required autocomplete="current-password">
+                </div>
 
-    <button type="submit">Entrar</button>
-</form>
+                <button class="btn btn-danger w-100" type="submit">Entrar</button>
+            </form>
+        </div>
+    </main>
+
+    <?php adminScripts(); ?>
 
 </body>
 </html>

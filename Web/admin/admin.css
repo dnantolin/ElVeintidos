@@ -1,0 +1,72 @@
+:root {
+    /* Colores base reutilizados en todo el panel de administración. */
+    --admin-brand: #BF1E2D;
+    --admin-bg: #F6F4F1;
+    --admin-ink: #2F2D2B;
+}
+
+/* Base visual compartida por el login y las pantallas internas. */
+body.admin-panel,
+body.admin-login {
+    min-height: 100vh;
+    color: var(--admin-ink);
+    background: var(--admin-bg);
+}
+
+/* Centra la tarjeta de acceso en la pantalla. */
+.admin-login {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+/* Limita el ancho del formulario de login para que sea cómodo de leer. */
+.admin-login__card {
+    width: min(100%, 430px);
+}
+
+/* Espaciado general del contenido principal del panel. */
+.admin-shell {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+/* Da presencia de marca al enlace principal de la barra superior. */
+.admin-navbar-logo {
+    color: var(--admin-brand);
+}
+
+/* Tarjetas clicables del dashboard. */
+.admin-card-link {
+    min-height: 150px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.admin-card-link:hover,
+.admin-card-link:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 1rem 2rem rgba(47, 45, 43, 0.12);
+}
+
+/* Tamaño fijo para miniaturas dentro de tablas. */
+.admin-table-image {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+}
+
+/* Evita que las rutas largas de imagen ensanchen demasiado la tabla. */
+.admin-table-path {
+    max-width: 180px;
+}
+
+/* Ancho mínimo para descripciones largas dentro de tablas. */
+.admin-description-cell {
+    min-width: 260px;
+    max-width: 380px;
+}
+
+/* Reserva espacio suficiente para botones de edición y borrado. */
+.admin-actions {
+    min-width: 150px;
+}
